@@ -20,16 +20,16 @@ Two trainings cover all outcomes from the seventeen completed policies. Professi
 
 - **Audience:** All Staff (every team member, contractor, intern, third party with system access)
 - **Target duration:** ~30 minutes
-- **Covers:** every "All Staff" row from all four outcome tables
-- **Key topics:** acceptable use principles, prohibited activities, device rules (managed + BYOD), data handling and sharing, reporting obligations, access request process, SSO/MFA, project boundary awareness, data classification and labeling, encryption basics, hardware key enrollment and protection, identity and account naming, approved storage locations, DLP awareness, removable media and printing, incident recognition and blame-free reporting, evidence preservation, risk awareness (CIA matrix, 3x3 risk scales), maintenance program overview, software catalog and prohibited technology, anti-malware cooperation, non-compliant device blocking, home workspace security and travel precautions, lost/stolen device reporting, disaster recovery incident classification and communication channels, ISMS governance and core security principles, compliance framework awareness, AI approved tools and prohibited inputs, CUI definition and handling, CUI Security Boundary locations, document change request process
+- **Covers:** every "All Staff" row from all outcome tables
+- **Key topics:** acceptable use principles, prohibited activities, device rules (managed + BYOD), data handling and sharing, reporting obligations, access request process, SSO/MFA, project boundary awareness, data classification and labeling, encryption basics, hardware key enrollment and protection, identity and account naming, approved storage locations, DLP awareness, removable media and printing, see-something-say-something incident reporting (Slack #general / DM / security@civicactions.com), risk awareness (CIA matrix, 3x3 risk scales), approved software catalog and prohibited technology, non-compliant device blocking, home workspace security and travel precautions, lost/stolen device reporting, DR communication hierarchy (Slack → Google Chat → fallbacks), ISMS governance and core security principles, compliance framework awareness, AI approved tools and prohibited inputs, CUI definition and handling, CUI Security Boundary locations, document change request process
 - **Satisfies:** CMMC L1 basic safeguarding awareness · CMMC L2 AT.L2-3.2.1 (general user awareness) · ISO 27001 A.6.3 / 7.2 / 7.3
 
 ### Training 2 — Role-Based Access & Privileged Operations
 
 - **Audience:** Managers, IT / Service Desk, Developers, Privileged Users, System / Data Owners
 - **Target duration:** ~20 minutes
-- **Covers:** every role-specific row from all four outcome tables
-- **Key topics:** privileged access six-question test, access lifecycle (approve, grant, review, revoke), NPI management, periodic access reviews, break-glass procedures, developer CI/CD pipeline rules, third-party access, CUI cryptography (FIPS 140), key management, media sanitization and destruction, DevSecOps data handling gates, admin authenticator issuance (two hardware keys), logging and auditability metrics, governance and evidence collection, SIRT roles and IRP phases, incident communications and client notifications, risk assessment methodology and CIA matrix, risk register and POA&M management, treatment options and authority, change classes (Standard/Normal/Significant/Emergency), change record content, vulnerability discovery and remediation targets, drift detection, baseline management, staged patch deployment, MDM posture and remote wipe evidence, device sanitization/ITAD chain of custody, DR system-specific recovery plans and backup ownership, secure engineering shift-left practices, supplier risk tiering (CIAX/SBOM/access scope), SCRM tracks (DS/S/PS), mandatory due diligence and contracting clauses, FOSS supply-chain management, prohibited technology screening, CUI document markings, Controlled Document identification and versioning
+- **Covers:** every role-specific row from all outcome tables
+- **Key topics:** privileged access six-question test, access lifecycle (approve, grant, review, revoke), NPI management, periodic access reviews, break-glass procedures, developer CI/CD pipeline rules, third-party access, CUI cryptography (FIPS 140), key management, media sanitization and destruction, DevSecOps data handling gates, admin authenticator issuance (two hardware keys), logging and auditability metrics, governance and evidence collection, SIRT roles and IRP phases, incident declaration and severity assignment, incident communications and client notifications, evidence preservation and forensics, recovery objectives and emergency changes, post-incident retrospectives and risk integration, risk assessment methodology and CIA matrix, risk register and POA&M management, treatment options and authority, change classes (Standard/Normal/Significant/Emergency), change record content, vulnerability discovery and remediation targets, anti-malware management, drift detection, baseline management, staged patch deployment, MDM posture and remote wipe evidence, device sanitization/ITAD chain of custody, DR incident classification and system-specific recovery plans, backup ownership, secure engineering shift-left practices, supplier risk tiering (CIAX/SBOM/access scope), SCRM tracks (DS/S/PS), mandatory due diligence and contracting clauses, FOSS supply-chain management, prohibited technology screening, CUI document markings, Controlled Document identification and versioning
 - **Satisfies:** CMMC L2 AT.L2-3.2.2 (role-based training for privileged users) · ISO 27001 A.8.2
 
 ### Delivery
@@ -149,7 +149,7 @@ Two trainings cover all outcomes from the seventeen completed policies. Professi
    - c) Admins need a primary and backup key to ensure continued access and meet privileged-access requirements ✅
    - d) The second key is for a colleague to share
 
-### Incident Response & Risk (both trainings)
+### Incident Response, Risk & Change (Training 2)
 
 1. **You notice unusual login attempts on a system you manage. What should you do first?**
    - a) Investigate thoroughly and fix the issue yourself before telling anyone
@@ -187,7 +187,7 @@ Two trainings cover all outcomes from the seventeen completed policies. Professi
    - c) The CEO (or CTO as backup) ✅
    - d) Any manager can accept it
 
-### Physical Security & Disaster Recovery (both trainings)
+### Physical Security & Disaster Recovery (Training 1 + Training 2)
 
 1. **You are working from a coffee shop and need to step away for a moment. What must you do?**
    - a) Leave your laptop open — you'll only be gone a minute
