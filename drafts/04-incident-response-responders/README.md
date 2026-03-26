@@ -47,6 +47,8 @@ CivicActions' incident response documentation has three layers:
 
 During an active incident, the **Checklist** is your go-to reference. The IRP provides the authority behind what you're doing, and the Contingency Plan tells you how to prioritize recovery.
 
+> **Example:** A SIRT member gets pulled into an active phishing investigation. They don't need to re-read the full IRP — they open the Incident Response Checklist, which walks them through each step: what to document, who to notify, how to contain. The IRP is why they have authority to act; the Checklist is *how* they act.
+
 ### Six Phases
 
 CivicActions follows six incident response phases:
@@ -70,6 +72,8 @@ The **Incident Commander (IC)** is the person who:
 
 One important rule: if a security risk is discovered during an operational outage (like a routine system failure), it gets treated as a **security incident** — not just an ops issue.
 
+> **Example:** During a routine Jira outage investigation, the Service Desk notices that an admin account was used to export project data right before the outage. That's no longer just an ops issue — the IC declares a security incident, assigns a severity, and spins up the SIRT. The ops recovery continues in parallel, but the security investigation gets its own track.
+
 ### Guiding Principles
 
 When making decisions during an incident, follow these principles:
@@ -78,6 +82,8 @@ When making decisions during an incident, follow these principles:
 - **Least privilege** — limit response access to what's needed
 - **Limit the blast radius** — contain the problem to the smallest possible scope
 - **Err on the side of containment** — when in doubt, contain first and investigate later
+
+> **Example:** You suspect a compromised service account is being used to access a Google Shared Drive. The reversible action is to disable the service account immediately — you can always re-enable it if it turns out to be legitimate. The *irreversible* action would be deleting the account or wiping the Drive. Contain first, investigate second.
 
 ### Module A Quiz
 
@@ -105,6 +111,8 @@ When an incident is in progress, evidence can disappear quickly. Here's how to p
 - Maintain **chain of custody** — document who had access to evidence, when, and what they did with it
 - **Do not reimage, wipe, or disable logging** on affected systems without SIRT direction
 
+> **Example:** A developer notices that their CivicActions laptop is behaving strangely — unexpected network connections, high CPU usage. Their instinct is to wipe the machine and start fresh. But that would destroy the forensic evidence the SIRT needs. Instead, they report it to security@civicactions.com, keep the laptop powered on, and wait for SIRT guidance on next steps.
+
 > **Think of it like a crime scene.** You wouldn't clean up the evidence before investigators arrive. The same principle applies to digital incidents.
 
 ### Coordination with SIRT
@@ -127,6 +135,8 @@ All incident records are **Controlled Records**, which means they're subject to 
 - Communication records
 
 Keep everything organized. Auditors and legal teams may need these records long after the incident is closed.
+
+> **Example:** During a phishing incident, the SIRT collects: the original phishing email (screenshot + headers), the Slack thread where it was first reported, the timeline of containment actions, the IC's severity assignment and decision log, and screenshots of the compromised account's recent activity. All of it goes into the incident's Jira ticket as attachments — organized and timestamped. Six months later, an auditor asks for the records. They're all in one place.
 
 ### Module B Quiz
 
@@ -154,6 +164,8 @@ All external and formal internal incident communications go through the **Commun
 - No one else sends incident communications to clients, partners, media, or formal internal audiences
 - If you're asked about the incident by someone outside the response team, direct them to the CO
 
+> **Example:** During an active incident involving a client project, a project manager from another team messages you on Slack: "Hey, I heard there's a security issue on Project X — is client data affected?" Even if you know the answer, the right response is: "The incident team is handling it — the Communications Officer will send an update when there's information to share." Need-to-know applies even inside CivicActions.
+
 ### Update Standards
 
 When you do communicate about an incident (within the response team or as directed by the CO):
@@ -173,6 +185,8 @@ Some incidents require notification to external parties:
 - **Vendor incidents** that may affect CivicActions or client data must be escalated
 - Contracts — especially those involving **CUI or DoD data** — may require **time-bound external reporting** (typically 72 hours, some as short as 24 hours)
 - The CO and IC determine when and how external notifications happen
+
+> **Example:** A SaaS vendor that CivicActions uses for a federal contract notifies you of a breach on their platform. The contract requires CivicActions to notify the government client within 72 hours. The IC and CO coordinate: the CO drafts the notification using the approved template, the IC reviews it for accuracy, and it goes out within the contractual window. For CUI-related contracts, that window could be as short as 24 hours.
 
 ### Need-to-Know
 
@@ -209,6 +223,8 @@ Recovery is prioritized by **system criticality**, as defined in the Contingency
 
 The Contingency Plan defines specific recovery time objectives for each critical system. Know the ones for the systems you manage.
 
+> **Example:** Google Workspace goes down on a Tuesday morning. Since it's the SSO provider, nobody can authenticate to Slack, Jira, or most other tools. The recovery priority is clear: Google first. The team shifts communication to Zoom (which has independent auth) and monitors the Google Workspace Status Dashboard. Once Google is restored, other services come back online as authentication resumes.
+
 ### Emergency Changes
 
 During an incident, you may need to make changes fast — too fast for the normal change process. That's where **emergency changes** come in:
@@ -219,6 +235,8 @@ During an incident, you may need to make changes fast — too fast for the norma
 
 Emergency authorization isn't a blank check. Document everything, and expect the review.
 
+> **Example:** During an active incident, the IC authorizes you to revoke all API tokens for a compromised GitLab service account. You make the change, note the time, the tokens revoked, and the IC's authorization in the incident Slack thread. Within five business days, the full change goes through a formal review — just like any other change, but after the fact.
+
 ### Service Restoration
 
 Before you declare a system "back to normal":
@@ -228,6 +246,8 @@ Before you declare a system "back to normal":
 - Don't rush to reopen access if there's any doubt
 
 > **The worst thing you can do is restore access to a system that's still compromised.** Take the time to verify.
+
+> **Example:** After containing a compromised Google Workspace account, the temptation is to immediately re-enable it so the user can get back to work. But first: verify that the attacker's access is truly revoked, that all session tokens are invalidated, that the password and MFA method are reset, and that no malicious forwarding rules or OAuth grants remain. Only then do you restore access.
 
 ### Module D Quiz
 
@@ -257,6 +277,8 @@ Within **5 business days** of closing an incident, the team conducts a **retrosp
 
 > **Blameless doesn't mean accountability-free.** It means we focus on systems, processes, and conditions rather than pointing fingers. People do their best with the information they have — so we fix the conditions that led to the problem.
 
+> **Example:** A retrospective reveals that a responder disabled a firewall rule during containment, which accidentally exposed another system for 20 minutes. The blameless discussion focuses on: "Why didn't the runbook mention this dependency? How can we add a pre-check step so future responders catch it?" That leads to an updated Incident Response Checklist — a process fix, not a blame assignment.
+
 ### Risk Integration
 
 Lessons learned don't just sit in a document — they feed back into the organization:
@@ -264,6 +286,8 @@ Lessons learned don't just sit in a document — they feed back into the organiz
 - Update the **Risk Register** with new risks identified during the incident
 - Create **POA&Ms** (Plans of Action & Milestones) for trackable improvement items
 - Route improvements through the **continual improvement process**
+
+> **Example:** After a phishing incident, the retrospective identifies that the team had no automated way to check if other users received the same phishing email. The improvement action becomes a POA&M ticket in the Jira Continual Improvement project: "Implement email header search capability for SIRT," with a milestone, an owner, and a due date. The Risk Register gets updated to reflect the gap until the capability is in place.
 
 ### Personnel Matters
 

@@ -44,6 +44,8 @@ CivicActions issues you a **managed laptop**. This laptop comes pre-configured w
 
 > **Important:** You must use your CivicActions-managed laptop for all work involving Internal, Confidential, or client data. Personal (BYOD) mobile devices can only be used for MFA prompts and communication apps — and even then, they need an MDM profile for isolation.
 
+> **Example:** Your CivicActions MacBook comes with Kandji (MDM) managing FileVault encryption, EDR, firewall, and patching out of the box. You don't need to configure any of this yourself — IT handles it before your laptop ships to you.
+
 ### Software Rules
 
 Not all software is safe to use. CivicActions maintains an **Approved Software Catalog** and a **Prohibited Hardware and Software** list.
@@ -54,23 +56,30 @@ Not all software is safe to use. CivicActions maintains an **Approved Software C
 
 Think of it this way: if it's not on the approved list, don't install it.
 
+> **What's approved?** Tools like Google Workspace, Slack, Zoom, Jira, Confluence, GitHub, and GitLab are all on the catalog. What's prohibited? Huawei/ZTE devices, TikTok, Kaspersky, consumer "free VPN" apps, and ad-ware — Kandji will block these automatically if you try to install them.
+
 ### Home Workspace Security
 
 Working from home? Here are the basics:
 
 - Position your screen so others can't see it (especially during video calls)
-- If you print anything work-related, **shred it the same day**
+- If you print anything work-related, **shred it the same day** using a cross-cut shredder
 - Keep your device with you — don't leave it unattended in a common area
 - Protect your device from spills, heat, pets, and other environmental hazards
+- Use a **surge-protected outlet** for your laptop and monitor
+
+> **Example:** You're on a Zoom call discussing a client's infrastructure when a friend stops by. Close your laptop lid or lock the screen before answering the door — and don't forget to close any admin consoles, CI/CD dashboards, or cloud management tabs you had open in the background.
 
 ### Networks and Wi-Fi
 
 Your network connection matters just as much as your device.
 
 - Use **WPA2 or WPA3** encrypted Wi-Fi, or a wired Ethernet connection
-- **Change the default admin password** on your home router (many people skip this)
+- **Change the default admin password** on your home router (many people skip this) and keep the firmware updated
 - If secure Wi-Fi isn't available, use your phone's **personal hotspot**
 - **Never click through TLS/SSL warnings** — they exist for a reason
+
+> **Example:** You're at a coffee shop between meetings. The shop has open Wi-Fi — no password required. Skip it. Tether to your phone's hotspot instead. It takes 30 seconds and keeps your connection encrypted.
 
 ### Travel and Public Locations
 
@@ -82,6 +91,8 @@ On the go? Extra caution is needed:
 - Use encrypted Wi-Fi or your personal hotspot — **never connect to open public Wi-Fi**
 - Avoid printing sensitive documents while traveling
 
+> **Example:** You're at an airport waiting for a flight and need to review a client proposal. Find a seat where nobody can read over your shoulder, and use your phone's hotspot instead of the airport Wi-Fi. When you get up to grab coffee, lock the screen — don't just close the lid, since it might not trigger a lock immediately.
+
 ### Non-Compliant Devices
 
 CivicActions' MDM system enforces minimum **OS and patch levels**. If your device falls behind:
@@ -91,6 +102,8 @@ CivicActions' MDM system enforces minimum **OS and patch levels**. If your devic
 3. If the issue isn't fixed, your device may be **automatically blocked** until it's remediated
 
 Don't ignore update prompts — they keep you and the organization safe.
+
+> **Example:** Kandji detects your Mac is two patch versions behind. You get a notification and a Jira ticket is created. If you don't update within the grace period, Kandji can restrict your access to CivicActions systems until you're current. A quick restart is a lot easier than being locked out mid-sprint.
 
 ### Module A Quiz
 
@@ -114,11 +127,15 @@ Your digital identity is how CivicActions verifies that *you* are *you*. This mo
 
 - Your **@civicactions.com account** is your primary identity for all work systems
 - **Never use personal accounts** (like a personal Gmail) for CivicActions work
-- CivicActions has a standard naming convention for accounts — IT sets this up when you onboard
+- CivicActions uses a `firstname.lastname@civicactions.com` naming convention — IT sets this up when you onboard. If your name matches someone else's, IT adds a middle initial or variation.
+
+> **Example:** When you join, PeopleOps verifies your identity through Rippling. IT then creates your Google Workspace account, assigns you to the right groups and Slack channels, and issues your YubiKeys — all before your first day.
 
 ### SSO and MFA
 
 **Single Sign-On (SSO)** lets you log in once and access multiple work systems. Use SSO wherever it's available.
+
+> **In practice:** Your Google Workspace login is the front door. When you sign in there, SSO automatically connects you to Slack, Zoom, Jira, Confluence, GitLab, and other CivicActions systems — no separate passwords needed.
 
 **Multi-Factor Authentication (MFA)** adds a second layer of proof that you are who you say you are.
 
@@ -128,6 +145,8 @@ Your digital identity is how CivicActions verifies that *you* are *you*. This mo
 
 > **Why hardware keys?** They can't be phished. Even if someone tricks you into entering your password on a fake site, they can't intercept a hardware key.
 
+> **Tip:** Keep one YubiKey on your keychain and store the backup in a secure spot at home. If you lose a key, report it immediately to security@civicactions.com — IT will disable the lost key, verify your identity, and bind a replacement.
+
 ### Password Standards
 
 Strong passwords are your first line of defense:
@@ -136,13 +155,17 @@ Strong passwords are your first line of defense:
 - **Memorize** your primary password and use a **password manager** for everything else
 - **Never reuse passwords** across different services — if one gets compromised, they all do
 
+> **Example:** Use your password manager (like 1Password) to generate and store unique passwords for any service that doesn't support Google SSO. Your Google Workspace password is the one you memorize — make it long, unique, and keep it out of your password manager so a single breach can't unlock everything.
+
 ### Access Requests
 
 Need access to a new system or project?
 
-1. Submit a request through the **defined access request process**
+1. Submit a request through the **defined access request process** — file a ticket or use a Rippling workflow with the system name, your justification, how long you need it, and which project it's for
 2. Access is granted based on **least privilege** — you get only what you need
 3. If your role changes or you leave, **notify IT promptly** so access can be adjusted
+
+> **Example:** You're joining a new federal project that uses a GitLab group and a dedicated Google Shared Drive. You'd file a ticket with the project name, the specific GitLab group and Drive folder, and your role. Your manager or the project's System Owner approves it — and IT grants only what the ticket specifies.
 
 ### Project Boundary Awareness
 
@@ -151,6 +174,8 @@ Your access is **scoped to your assigned projects**. This means:
 - Don't access systems or data outside your current project
 - When you transition between projects, your access is **automatically reviewed**
 - If you think you need broader access, request it through the proper channel
+
+> **Example:** You finish a project for Client A and move to Client B. Your manager triggers a rights review — your Client A GitLab access and Shared Drive permissions are removed, and new access for Client B is set up through a fresh ticket. This keeps client data cleanly separated.
 
 ### Module B Quiz
 
@@ -193,6 +218,8 @@ Each classification level has specific rules for sharing, storage, and transmiss
 
 When in doubt, treat data as Confidential and ask your manager or IT.
 
+> **Example:** You're writing a blog post about a project approach. The blog content is Public, but the client name and contract details behind it are Confidential. Before publishing, make sure the post only references what the client has approved for public release.
+
 ### Approved Storage
 
 Where you store data matters:
@@ -202,6 +229,8 @@ Where you store data matters:
 
 If it's work data, it belongs on work systems — period.
 
+> **Example:** You're drafting a proposal and want to save it locally "just in case." Don't — sync it to your CivicActions Google Drive instead. That way it's backed up, access-controlled, and covered by DLP monitoring. If something happens to your laptop, the file is still safe in the cloud.
+
 ### Sharing Safely
 
 Sharing data the wrong way is one of the most common security mistakes:
@@ -209,6 +238,9 @@ Sharing data the wrong way is one of the most common security mistakes:
 - **Google Docs:** Share by **individual email address**, not "anyone with the link"
 - **Confidential files sent externally:** Use a **password-protected AES-256 archive** with a **20+ character passphrase**
 - **Send the passphrase through a separate channel** (e.g., share the file by email, send the password via Slack)
+- **Never use email for Confidential or Restricted data** — use Google Drive sharing instead
+
+> **Example:** A partner organization needs a Confidential deliverable but doesn't have access to your Google Drive. Create a password-protected ZIP archive with a 20+ character passphrase, email the archive, and then send the passphrase via Slack DM — never in the same email.
 
 ### Removable Media and Printing
 
@@ -223,6 +255,8 @@ CivicActions uses **Data Loss Prevention (DLP)** tools that may flag unusual dat
 
 - Monitoring exists to **protect the organization**, not to watch over individuals
 - If a DLP tool flags something you did for a legitimate reason, just respond to the follow-up request — it's not a disciplinary action
+
+> **Example:** Google Workspace DLP rules scan for patterns like Social Security numbers and the keyword "CUI." If you share a Google Doc containing a SSN and the sharing settings are too broad, DLP may automatically block it and notify the security team. Just explain the context when asked — it's a safety net, not a gotcha.
 
 ### Module C Quiz
 
@@ -248,6 +282,8 @@ CivicActions systems are tools for getting work done. This module covers the rul
 - **Limited personal use is OK** — as long as it doesn't interfere with work, consume significant resources, or violate any policy
 - When in doubt, ask
 
+> **Example:** Checking personal email or reading the news during a break is fine. Storing personal photos on your CivicActions Google Drive or running a side business from your managed laptop is not.
+
 ### Prohibited Activities
 
 Some things are never OK:
@@ -256,6 +292,8 @@ Some things are never OK:
 - **Unauthorized data exfiltration** — taking work data out of approved systems
 - **Using non-approved tools** for work data
 - **Sharing your credentials** with anyone, for any reason
+
+> **Example:** A colleague on a tight deadline asks for your GitLab credentials to push a fix while you're away. The answer is always no — even with good intentions. They should request their own access through the proper workflow.
 
 ### AI Tools — General Rules
 
@@ -287,6 +325,8 @@ Want to use an AI tool that isn't on the approved list?
 - On client projects, you also need **client approval**
 - Every new tool goes through a **risk assessment** based on the NIST AI Risk Management Framework
 
+> **Example:** You hear about a new AI transcription tool that could save time on meeting notes. Before signing up, check with the CTO — even a free trial counts. If it touches CivicActions data, it needs vetting first.
+
 ### Client Project AI Restrictions
 
 Different clients may have different AI rules:
@@ -294,6 +334,8 @@ Different clients may have different AI rules:
 - Always **comply with client-specific AI policies**
 - **Never put CUI** (Controlled Unclassified Information) into any AI tool
 - Check your **onboarding/wrapper docs** for project-specific restrictions
+
+> **Example:** You're on a federal project and want to use Gemini to draft a status report. Check the project's wrapper document first — some federal clients prohibit all AI tool usage on their projects, even for general text. When in doubt, ask your project lead.
 
 ### Module D Quiz
 
@@ -336,6 +378,8 @@ CivicActions has a **blame-free reporting culture**:
 - **Speed matters more than certainty** — it's better to report something that turns out to be nothing than to stay silent about something real
 - We learn more from honest reports than from silence
 
+> **Example:** You accidentally sent a Google Doc with Internal data to the wrong email address. Report it right away — DM an IT team member or email security@civicactions.com. This kind of honest report helps the team contain the issue quickly. Nobody gets in trouble for an honest mistake reported fast.
+
 ### Lost or Stolen Devices
 
 If a device is lost or stolen, report it **immediately** through the incident channels. Include:
@@ -348,12 +392,16 @@ If a device is lost or stolen, report it **immediately** through the incident ch
 
 This applies to **both CivicActions laptops and personal devices** that have authenticated to CivicActions systems (like a phone used for MFA).
 
+> **Example:** You left your CivicActions MacBook in a rideshare. DM an IT team member on Slack right away with: "Lost my laptop in a Lyft at 3 PM, last had it at the airport, serial number XXXX, had access to Client B's Shared Drive." IT can trigger a remote wipe through Kandji immediately — FileVault encryption means the data is already protected, but the wipe makes sure.
+
 ### Incident Confidentiality
 
 When an incident is under investigation:
 
 - Treat incident details on a **need-to-know basis**
 - **Don't share details** outside the designated channels (Slack incident thread, email to security team, etc.)
+
+> **Example:** You hear that a SaaS vendor CivicActions uses had a breach. Don't post about it in a public Slack channel or mention it to a client. Wait for the Incident Commander or Communications Officer to share approved updates through the proper channels.
 
 ### Post-Incident Participation
 
@@ -389,6 +437,8 @@ CivicActions has a layered policy structure:
 - It delegates specifics to **subordinate policies**: Acceptable Use, Access Control, Incident Response, Data Security, and more
 - All policies are accessible to you — know where to find them if you need them
 
+> **Example:** Wondering what the rules are for using USB drives? You'd look at the Data Security and Handling Policy. Not sure about your MFA requirements? Check the Identification Policy. The Information Security Policy is the table of contents — it points you to the right place.
+
 ### Compliance Frameworks
 
 CivicActions aligns to several compliance frameworks:
@@ -410,6 +460,8 @@ Understanding risk doesn't have to be complicated:
 - **3×3 risk scale:** Likelihood (Low/Medium/High) × Impact (Low/Medium/High)
 - **Risk acceptance** must be explicit and approved by the right people — you can't just decide to accept a risk on your own
 
+> **Example:** You notice that a tool your team uses doesn't support SSO. You can't just decide "that's fine" and keep using it with a local password. A risk like that needs to be formally documented in the Jira Risk Register and approved by the appropriate authority — the CISO for higher risks, or a System Owner for lower ones.
+
 ### DR Communication Hierarchy
 
 During a major outage, normal communication tools might be down. Here's the backup plan:
@@ -428,6 +480,8 @@ Want to suggest a change to a policy or controlled document?
 - Controlled Documents are **reviewed annually**
 - Access to documents is managed via **security groups**
 
+> **Example:** You spot an outdated link in the Acceptable Use Policy. Create a ticket on the Compliance Jira board describing the change. The Document Controller reviews it, and if approved, a new minor version (e.g., 2.1 → 2.2) is published. You don't need to edit the document yourself.
+
 ### Maintenance and Patching
 
 You don't need to manage these programs — but you should know they exist:
@@ -442,6 +496,8 @@ CivicActions works with outside vendors and partners. Here's what you should kno
 
 - **No supplier** may be procured or granted system access until due diligence is complete
 - If you have concerns about a vendor's security practices, **report them to IT**
+
+> **Example:** A project lead wants to try a new design collaboration tool. Before signing up, it needs to go through supplier intake — CIAX scoring for SaaS, SSO/MFA validation, data residency review. Even a free-tier tool that touches CivicActions data must be vetted first.
 
 ### Module F Quiz
 

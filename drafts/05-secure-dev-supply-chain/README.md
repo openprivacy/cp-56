@@ -43,6 +43,8 @@ Security isn't something you bolt on at the end. It's something you build in fro
 - Set up **automated baseline enforcement** in your pipelines — security checks run on every commit
 - Catch problems in CI, not in production
 
+> **Example:** Your project uses a pre-approved authentication library that integrates with Google Workspace SAML. Your CI pipeline runs SAST and SCA checks on every pull request. A developer opens a PR that accidentally downgrades the library to a version with a known vulnerability — the pipeline catches it before the PR is even reviewed. That's shift-left in action.
+
 > **Think of it this way:** Fixing a security bug in a pull request costs minutes. Fixing one in production costs days — plus the incident response overhead.
 
 ### Design Principles
@@ -64,6 +66,8 @@ This one is simple but critical:
 
 Production data in a test environment is a breach waiting to happen. Synthetic data gives you what you need without the risk.
 
+> **Example:** You're building a feature that displays user profiles. Instead of exporting real user data from Rippling or Google Workspace, you generate synthetic records with fake names, emails, and roles. The feature works the same way — but if the test environment gets compromised, no real PII is exposed.
+
 ### Code Review Obligations
 
 Peer review isn't optional:
@@ -71,6 +75,8 @@ Peer review isn't optional:
 - **All production code requires peer review** — no exceptions
 - For **CIA "High" systems**, additional review rigor applies (more reviewers, more scrutiny)
 - Code review is a security control, not just a quality check
+
+> **Example:** You're working on a CIA "High" system for a federal client. Your PR gets the usual peer review, but because of the system's classification, it also requires a second reviewer with security expertise. The extra rigor isn't bureaucracy — it's proportional to the risk.
 
 ### Secure Defaults
 
@@ -106,6 +112,8 @@ For writing source code, **GitHub Copilot is the only approved AI tool**:
 - Other approved AI tools (like ChatGPT for Teams or Gemini) can be used for **non-code technical queries** — architecture questions, documentation help, etc.
 - Don't use non-approved AI tools for any development work
 
+> **Example:** You need help designing a database schema. GitHub Copilot is approved for writing the actual SQL or migration code. For a higher-level architecture question — "What's the best indexing strategy for this query pattern?" — you can use ChatGPT for Teams or Gemini. But a random AI tool you found online? Not approved, even if it looks helpful.
+
 ### Review and Test Everything
 
 AI-generated code is **untrusted input** until you've verified it:
@@ -115,6 +123,8 @@ AI-generated code is **untrusted input** until you've verified it:
 - Never assume AI output is correct just because it looks reasonable
 
 > **AI tools are autocomplete on steroids — not a senior engineer.** They can produce code that compiles, passes basic tests, and still contains security vulnerabilities, logic errors, or license violations.
+
+> **Example:** Copilot suggests an authentication function that hard-codes a JWT secret as a string constant. It compiles and works in tests. But in a code review, you'd immediately flag it — secrets belong in an approved secret manager, not in source code. This is exactly the kind of thing AI tools get wrong.
 
 ### Document AI Usage
 
@@ -131,6 +141,8 @@ This rule applies to all AI tools, including Copilot:
 - **Never use Confidential, Restricted, or CUI data** as prompts or context
 - Don't paste production secrets, API keys, or customer data into any AI interface
 - If you need to ask an AI tool about a pattern, use **generic or synthetic examples**
+
+> **Example:** You want to ask Copilot how to handle a specific API authentication flow for a federal client. Don't paste the real API endpoint, client credentials, or CUI data into the prompt. Instead, describe the pattern generically: "How do I implement OAuth2 client credentials flow with token rotation?" You get the same useful answer without exposing anything sensitive.
 
 ### Module B Quiz
 
@@ -159,6 +171,8 @@ CivicActions treats open-source libraries and containers the same way we treat c
 - **Verify license compliance** — some licenses have restrictions that may conflict with client contracts
 - **Assess maintainer health** — is the project actively maintained? How many contributors does it have?
 
+> **Example:** Before adding a new npm package to your project, you check: Does it have an SBOM? Are there any known CVEs? What's its license — is it compatible with the client's contract? When was the last commit? If the package has 1 contributor, no releases in 8 months, and 30 open security issues, that's a red flag — even if the API is exactly what you need.
+
 ### SCA in CI/CD
 
 Your CI/CD pipeline should include automated security scanning:
@@ -169,6 +183,8 @@ Your CI/CD pipeline should include automated security scanning:
 - Results feed into **Dependency-Track** for centralized visibility
 - **Remediate Critical and High vulnerabilities before release** — these are blockers, not nice-to-haves
 
+> **Example:** Your CI pipeline runs Dependabot for dependency scanning and feeds results into Dependency-Track. On a Friday afternoon, a PR triggers a Critical vulnerability alert in a transitive dependency. It's tempting to merge and fix it Monday — but Critical and High findings are release blockers. You update the dependency, re-run the pipeline, and the alert clears before the PR is merged.
+
 ### Unmaintained Components
 
 An open-source library that nobody is maintaining is a ticking time bomb:
@@ -176,6 +192,8 @@ An open-source library that nobody is maintaining is a ticking time bomb:
 - Components with **no updates in over one year** must be assessed
 - Options: **isolate** the component (limit its access and exposure), or **replace** it with an actively maintained alternative
 - Don't wait for a vulnerability to be discovered — proactive assessment is required
+
+> **Example:** Your project uses a Node.js logging library that hasn't had a release in 14 months. No CVEs have been filed against it — yet. But per policy, it needs to be assessed. You check the repo: the sole maintainer hasn't responded to issues in months. The team decides to replace it with a well-maintained alternative rather than waiting for a vulnerability to surface.
 
 ### SBOM Requirements
 
@@ -192,6 +210,8 @@ Before adding any new dependency or tool:
 - **Screen it against the prohibited technology list**
 - Check for **DFARS restrictions** — some technologies are not permitted on DoD-related projects
 - Do this at intake, not after you've already integrated it
+
+> **Example:** A developer on a DoD project wants to add a container image from a public registry. Before integrating it, they check: Is this image on the prohibited technology list? Are there DFARS restrictions that apply? Does the image come with an SBOM? These checks happen *before* writing the Dockerfile, not after the feature is built.
 
 ### Module C Quiz
 
@@ -222,6 +242,8 @@ Your SSH keys and API tokens are as sensitive as passwords:
 
 > **A leaked API token is an open door.** Treat your keys with the same care as your password — and rotate them on schedule even if you don't think they've been exposed.
 
+> **Example:** Your SSH key for GitLab follows the naming convention `firstname.lastname-gitlab-projectx` so it's immediately identifiable. It's linked to your `firstname.lastname@civicactions.com` identity, and you have a quarterly Jira reminder to rotate it. When you move to a different project, you revoke the old key as part of the transition — don't leave stale keys lying around.
+
 ### CI/CD Pipeline Credentials
 
 Pipelines need credentials too, and they have their own rules:
@@ -230,6 +252,8 @@ Pipelines need credentials too, and they have their own rules:
 - Apply **least privilege** — each pipeline gets only the access it needs
 - **Never embed secrets in code or config files** — not in source code, not in environment files checked into Git
 - Use **approved secret management tools** (like vault services) to manage pipeline secrets
+
+> **Example:** Your GitHub Actions workflow needs a deploy token for the production environment. Instead of putting it in a `.env` file committed to the repo, you store it in the repository's encrypted secrets (or an external vault). The pipeline pulls it at runtime, and it never appears in logs, code, or config files. If someone forks the repo, the secret doesn't come with it.
 
 ### Risk Context
 
@@ -240,6 +264,8 @@ Not all systems are equal, and you should know the difference:
 - Know how to check the **Risk Register** for system classifications
 
 If you're unsure whether a system requires elevated controls, check the Risk Register or ask your project lead.
+
+> **Example:** You're assigned to a new project and aren't sure about its CIA classification. You check the Jira Continual Improvement project where the Risk Register lives and see the system is rated CIA "High" for confidentiality. That means: additional code review rigor, formal change records for significant changes, FIPS-validated encryption for data at rest and in transit, and quarterly access reviews. Knowing this upfront shapes how you work from day one.
 
 ### Module D Quiz
 

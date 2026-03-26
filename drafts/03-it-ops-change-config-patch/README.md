@@ -47,6 +47,8 @@ CivicActions formally tracks five classes of **Configuration Items (CIs)**:
 
 If it falls into one of these classes, it's under formal configuration control.
 
+> **Example:** Think about the Kandji MDM profiles that enforce FileVault encryption and auto-lock on every CivicActions laptop. Those profiles are CIs under "Managed endpoints." The Google Workspace SAML configuration that provides SSO across the company? That's a "Production SaaS configuration." Both are formally tracked.
+
 ### Configuration-as-Code
 
 At CivicActions, **Git is the authoritative baseline** for configurations:
@@ -65,6 +67,8 @@ Every system starts from a **secure baseline**:
 
 > **Think of a baseline as the "factory settings" for security.** It's the known-good starting point that everything else builds from.
 
+> **Example:** A new CivicActions laptop starts from a Kandji baseline — FileVault enabled, EDR installed, host firewall on, auto-lock at 15 minutes, and automated patching configured. That's the known-good state. If an engineer disables the firewall to troubleshoot a network issue and forgets to re-enable it, drift detection will catch it.
+
 ### Drift Detection
 
 Sometimes systems drift away from their baseline — a setting gets changed, a package gets updated outside the process, etc. CivicActions uses **automated drift detection** to catch this:
@@ -75,6 +79,8 @@ Sometimes systems drift away from their baseline — a setting gets changed, a p
 4. Resolution: either **reconcile back to the baseline** or **raise a formal change request** to update the baseline
 
 Ignoring drift isn't an option.
+
+> **Example:** Kandji detects that a developer's laptop no longer has the required EDR agent running. A Jira ticket is automatically created. The Service Desk triages it within two business days and finds the agent crashed after an OS update. They reinstall the agent, confirm compliance in Kandji, and close the ticket — reconciled back to baseline.
 
 ### Evidence and Audit
 
@@ -118,6 +124,8 @@ CivicActions categorizes changes into four classes, each with different rules:
 
 > **Rule of thumb:** The bigger the blast radius, the more review it needs.
 
+> **Example:** Monthly OS patch waves pushed through Kandji? That's a **Standard** change — automated, pre-approved, no manual sign-off needed. A developer opening a PR to update a service's Terraform config? **Normal** — peer review plus CI tests. Changing the Google Workspace password policy for all CivicActions users? **Significant** — you need a formal Change Record, Change Authority approval, and a rollback plan. Revoking a compromised API key during an active incident? **Emergency** — the Incident Commander authorizes it now, and the team does a full retrospective within 72 hours.
+
 ### Change Record Content
 
 For Normal and Significant changes, the change record should include:
@@ -147,6 +155,8 @@ Changes don't happen whenever you feel like it:
 - Each service has a **weekly maintenance window**
 - There's also a **monthly company calendar slot** for broader changes
 - Changes outside these windows require **justification and additional approval**
+
+> **Example:** Each user-facing service — Google Workspace, Slack, Kandji — has its own weekly maintenance window published on the company calendar. If you need to push a Significant change outside that window (say, a time-sensitive security configuration), you'll need to justify the timing and get additional approval.
 
 ### Post-Implementation Review
 
@@ -192,6 +202,8 @@ We find vulnerabilities through multiple channels:
 - **Vendor advisories** for SaaS platforms we use
 - **Approved lists** for browser extensions, IDE plugins, and SaaS add-ons
 
+> **Example:** Kandji continuously monitors laptops for missing OS patches and outdated software. Dependabot and Dependency-Track flag vulnerable libraries in your repos through pull requests. When a vendor like Atlassian publishes a security advisory for Confluence, the security team assesses it against our environment. These channels all feed into the same vulnerability management process.
+
 ### Prioritization
 
 Not all vulnerabilities are equal. We prioritize based on:
@@ -224,6 +236,8 @@ Patches don't go straight to everyone at once:
 - **Patch waves** are treated as **Standard changes** (pre-approved, automated)
 
 This staged approach catches problems before they affect the whole organization.
+
+> **Example:** A new macOS security update is released. Kandji pushes it to the alpha group first — a small set of volunteer IT and engineering staff. They run it for a few days to catch compatibility issues. If nothing breaks, it goes to the beta group (a broader cross-section of teams). Only after beta validation does it roll out company-wide. If the alpha group hits a problem — say, the update breaks a VPN client — the rollout pauses before it affects anyone else.
 
 ### Anti-Malware
 
@@ -268,6 +282,8 @@ If you need admin-level access, you must use **separate accounts**:
 
 Before requesting elevated access, apply the **six-question privilege test** — basically, ask yourself: "Do I truly need this level of access, and is there a less-privileged way to accomplish the task?"
 
+> **Example:** You use your standard @civicactions.com account for Slack, email, and Google Docs all day. When you need to make changes in the Google Workspace Admin Console or push a Kandji configuration profile, you switch to your separate admin account. If your everyday account gets phished, the attacker can read your email — but they can't touch admin settings.
+
 ### NPI (Non-Person Identity) Management
 
 Service accounts and API keys are "non-person identities" (NPIs). They need care too:
@@ -275,6 +291,8 @@ Service accounts and API keys are "non-person identities" (NPIs). They need care
 - Use **descriptive naming** so it's clear what the account does
 - Every NPI must have a **linked human owner**
 - Rotate credentials **quarterly** — or **immediately** if there's any sign of exposure
+
+> **Example:** Your team has a GitLab deploy token that CI/CD pipelines use to push container images. That token has a named human owner (the team's SRE lead), a descriptive name like `gitlab-deploy-projectx-prod`, and a quarterly rotation schedule in Jira. If the token appears in a log file by mistake, it gets rotated immediately — don't wait for the quarterly date.
 
 ### Break-Glass Procedures
 
@@ -285,6 +303,8 @@ Sometimes you need emergency access to a system when normal channels fail. That'
 - After use: **mandatory audit** of what was done, followed by **credential rotation**
 
 Break-glass is for genuine emergencies — not for skipping the normal process.
+
+> **Example:** It's 2 AM and the Google Workspace admin account is locked out during an active incident. Two members of the SIRT use the sealed break-glass credentials together (dual control) to regain access. After the incident, they audit everything that was done with those credentials and rotate them immediately. The break-glass use is documented in the incident timeline.
 
 ### MDM Posture Evidence
 
@@ -338,6 +358,8 @@ CivicActions has documented recovery procedures for each critical system. You sh
 
 > **Google Workspace is the highest-priority recovery** because it's the SSO/identity provider. All other services depend on it for authentication. If Google is down, virtually everything else is affected.
 
+> **Example:** Slack goes down during a workday. The team shifts chat to Google Chat and video to Zoom — the documented fallback channels. If *Google Workspace* goes down, it's a different story: you can't authenticate to most other services. That's why Google is always recovered first. In that scenario, the primary communication fallback is Slack (chat) and Zoom (video), since they have independent authentication.
+
 ### Backup Ownership
 
 For SaaS-based infrastructure:
@@ -353,6 +375,8 @@ A disaster recovery plan that's never tested is just a wish:
 - The **DRP is reviewed annually**
 - **Vendor DR assurances** are reviewed annually to confirm providers meet their commitments
 - **Tabletop exercises** are conducted as appropriate — these are walk-throughs of "what if" scenarios
+
+> **Example:** During an annual tabletop exercise, the team walks through: "It's Monday morning and GitHub is completely down. What do you do?" Answer: developers use their local Git clones to keep working, the Service Desk monitors GitHub's status page, and if the outage extends, the team communicates workarounds via Slack. The exercise reveals that two teams forgot they had CI/CD pipelines dependent on GitHub Actions — that gets added to the recovery runbook.
 
 ### Post-Incident Review
 

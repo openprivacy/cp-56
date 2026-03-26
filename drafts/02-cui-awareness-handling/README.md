@@ -45,6 +45,8 @@ CUI isn't classified (like "Secret" or "Top Secret"), but it's still sensitive. 
 - **Contractor bids and proposals**
 - **Non-public contract data**
 
+> **Example:** Your team runs a vulnerability scan on a federal client's infrastructure and saves the results to a Shared Drive. Those scan results are CUI — they reveal system weaknesses that could be exploited if leaked. They need to stay inside the CUI Security Boundary, not in a general project folder.
+
 > **Key point:** CUI has its own handling rules that go beyond CivicActions' standard "Confidential" classification. Even if you already know the data handling rules from Training 1, CUI adds an extra layer.
 
 ### Need-to-Know Principle
@@ -54,6 +56,8 @@ Not everyone on a federal contract automatically gets CUI access. Access is rest
 - If you don't need CUI to do your job, you shouldn't have access
 - If you change projects, your CUI access is reviewed and may be revoked
 - If you're unsure whether you should have access to something, ask your project lead
+
+> **Example:** You're a developer on a federal contract and need access to vulnerability data stored in the CUI Shared Drive. You'd file a ticket with your justification and the specific Drive folder. Your manager and the Data Owner approve it. When you roll off the project, that access is revoked as part of the rights review — even if you're moving to another federal project.
 
 ### Compliance Context
 
@@ -66,6 +70,8 @@ CUI handling requirements come from federal law and regulation:
 | **NIST 800-171** | The 110 security controls that define how CUI must be protected |
 
 **Why it matters to you:** Failure to comply with these rules can affect CivicActions' contract eligibility. That means protecting CUI isn't just a best practice — it's a business requirement.
+
+> **Example:** If a CMMC assessment finds that CUI was stored outside the Security Boundary, it could jeopardize CivicActions' ability to bid on future defense contracts. Every person on the project plays a role in maintaining compliance.
 
 ### Module A Quiz
 
@@ -95,6 +101,8 @@ CUI may only be stored or processed in these three places:
 
 That's it. If a location isn't on this list, CUI doesn't belong there.
 
+> **Example:** Your team is working on a federal project. CUI goes in the project's dedicated CUI Shared Drive in Google Workspace — not in the team's general project folder, not in Confluence, and not in a Slack channel. If you need to collaborate on a CUI document, share it by individual @civicactions.com email within that Shared Drive.
+
 ### Auto-Tagging in Google Workspace
 
 CivicActions has set up Google Workspace to **auto-tag documents containing "CUI"** for easier discovery and audit. This means:
@@ -112,6 +120,7 @@ CUI must **never** be stored in:
 - **Removable media** (USB drives, external hard drives) — unless you have explicit **CISO approval**
 - **Personal email**
 - **AI tools** — no CUI in ChatGPT, Gemini, Copilot, or any other AI platform
+- **Slack** — do not share CUI data in any Slack channel or DM
 
 > **Remember:** Just because a tool is on the CivicActions Approved Software Catalog doesn't mean it's approved for CUI. The CUI Security Boundary is a much tighter set of locations.
 
@@ -123,6 +132,8 @@ CUI requires **FIPS 140–validated cryptography** for protection:
 - **At rest** — data must be encrypted where it's stored
 
 Before using any SaaS platform for CUI, verify that the provider's encryption meets the FIPS 140 standard. If you're not sure, ask IT.
+
+> **Example:** A teammate suggests storing CUI in a new cloud service that advertises "AES-256 encryption." That's not enough — for CUI, the encryption module itself must be FIPS 140-2 or 140-3 *validated*, which is a specific federal certification. The cloud provider also needs to meet FedRAMP Moderate equivalency. Check with IT before putting CUI anywhere new.
 
 ### Module B Quiz
 
@@ -157,6 +168,8 @@ That means:
 
 If you need to move CUI for a legitimate reason, check with your project lead and IT first.
 
+> **Example:** You need to reference some vulnerability data from the CUI Shared Drive while writing a status report. Don't download the file to your desktop and paste snippets into a Google Doc in the general project folder. Instead, keep the CUI document in the CUI Shared Drive and reference it from there — or write the status report within the CUI boundary too.
+
 ### Minimize Retention
 
 Don't hold onto CUI longer than you need it.
@@ -164,6 +177,8 @@ Don't hold onto CUI longer than you need it.
 - **Delete CUI copies** as soon as they're no longer needed for your current task
 - Don't keep "just in case" copies
 - The less CUI you retain, the smaller the risk if something goes wrong
+
+> **Example:** You downloaded a contractor bid document to review on your CivicActions laptop. Once you've finished your review and added your notes to the CUI Shared Drive, delete the local copy. Don't leave it sitting in your Downloads folder.
 
 ### Project Closeout
 
@@ -184,6 +199,8 @@ If you suspect CUI has been **compromised, exposed, or mishandled**:
 - Don't try to "fix it" yourself first — speed is critical
 
 CUI incidents may trigger notification obligations to the government client, so the security team needs to know right away.
+
+> **Example:** You realize you accidentally shared a CUI Google Doc with someone outside the project by mistyping their email. Don't try to unshare it quietly and hope nobody notices — report it immediately to security@civicactions.com. The security team can assess the exposure, revoke access, and handle any required government notifications.
 
 ### Module C Quiz
 
@@ -210,6 +227,8 @@ Marking is **required when sharing CUI outside a security boundary**. For exampl
 - Sending a document to a partner agency
 - Sharing with a subcontractor on the same contract
 - Providing deliverables to the government client
+
+> **Example:** Your team is submitting a security assessment report to the federal client. Before you send it, add "CUI" in the document header and "Sensitive in accordance with 32 CFR 2002" centered at the bottom of the first page. Documents that stay inside your CUI Shared Drive are already covered by the folder marking and auto-tagging.
 
 ### Header Marking
 
@@ -243,6 +262,8 @@ For documents that stay **within the CUI Shared Drive** (i.e., they don't leave 
 - You don't *need* to mark each document individually — but it's **best practice** to do so
 
 > **Tip:** When in doubt, mark it. An extra "CUI" header never hurts, and it helps anyone who opens the document understand its sensitivity immediately.
+
+> **Example:** You're drafting a proposal response in the CUI Shared Drive. Even though the Drive itself is marked "CUI" and Google auto-tags the document, adding "CUI" to the header is a good habit. If that document is ever exported, printed, or shared outside the boundary, the marking is already in place.
 
 ### Module D Quiz
 
